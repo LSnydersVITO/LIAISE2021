@@ -1,0 +1,342 @@
+This file gives an overview on how to use the code.
+
+1. FTP -> flight folders
+
+    EXPLANATION
+    Save the data from the ftp server to the destined flight folders.
+    Saved in C:\Users\SNYDERSL\OneDrive - VITO\Documenten\SwathSense\LIAISE\processed_data\flight_dictionaries
+
+    CODE
+    * Flight folders generation
+        flow_structure_file_data:
+        >> observations = execute_access_ftp_server()
+        >> execute_save_observations_dictionary_to_pc(observations)
+
+    NOTES
+    - CAMPAIGNS_DICTIONARY  in   data_retrieval.general_variables.general_variables_fixed:
+                                 names of days and orientation to retrieve desired flights from ftp server.
+
+    - file_path_dict        in   data_retrieval.ftp_data_retrieval.variables.ftp_fixed_variables:
+                                 specification of file paths of documents in ftp server.
+
+    - FOLDER_PATH_PROCESSED_DATA
+                            in   data_retrieval.general_variables.general_variables_tuneable:
+                                 specification of the destination folder to store processed data.
+
+    - BBT_INSTEAD_OF_LST    in   data_retrieval.general_variables.general_variables_fixed:
+                                 FALSE (else BBT is retrieved)
+
+
+1b. FTP -> broadband brightness temperatures and emissivity (flight folders)
+
+    EXPLANATION
+    Save the broadband data from the ftp server to the destined flight folders (subfolders BBT).
+    Saved in C:\Users\SNYDERSL\OneDrive - VITO\Documenten\SwathSense\LIAISE\processed_data\flight_dictionaries
+
+    CODE
+    * Broadband Brightness Temperature folders generation
+        broadband_emissivity in data_retrieval.emissivity:
+        >> create_and_save_broadband_bt_dictionary_from_ftp_data()
+
+    * Broadband emissivity folders generation
+        get_and_save_broadband_emissivity in data_retrieval.emissivity:
+        >> execute_save_observations_dictionary_to_pc()
+
+    NOTES
+    - CAMPAIGNS_DICTIONARY  in   data_retrieval.general_variables.general_variables_fixed:
+                                 names of days and orientation to retrieve desired flights from ftp server.
+
+    - PC_FOLDER_PATH_BBT_DICTIONARIES
+                            in   data_retrieval.general_variables.general_variables_fixed:
+                                 specification of the destination folder to store processed BBT data.
+
+    - BBT_INSTEAD_OF_LST    in   data_retrieval.general_variables.general_variables_fixed:
+                                 TRUE (else LST is retrieved)
+
+    - PC_FOLDER_PATH_BE_DICTIONARIES
+                            in   data_retrieval.general_variables.general_variables_fixed:
+                                 specification of the destination folder to store processed broadband emissivity data.
+
+
+2. flight folders -> metadata
+
+    EXPLANATION
+    Extract metadata from flight folders and store them in destined metadata folders.
+    Saved in C:\Users\SNYDERSL\OneDrive - VITO\Documenten\SwathSense\LIAISE\processed_data\metadata
+
+    CODE
+    * Metadata folders generation
+        flow_structure_file_data:
+        >> execute_create_metadata_dictionary()
+
+    NOTES
+    - CAMPAIGNS_DICTIONARY  in   data_retrieval.general_variables.general_variables_fixed:
+                                 names of days and orientation to retrieve desired flights from flight folders (same names as on ftp server).
+
+    - PC_FOLDER_PATH_FLIGHT_DICTIONARIES
+                            in   data_retrieval.general_variables.general_variables_fixed:
+                                 specification of the folder that contains the processed flight dictionaries.
+
+    - FOLDER_PATH_PROCESSED_DATA
+                            in   data_retrieval.general_variables.general_variables_tuneable:
+                                 specification of the destination folder to store metadata.
+
+
+3. flight folders -> fields
+
+    EXPLANATION
+    Generate processed field dictionaries from flight folders by assigning their coordinates.
+
+    CODE
+    * Field generation
+        flow_structure_file_data:
+        >> execute_create_and_save_field_dictionary()
+
+    NOTES
+    - MULTIPLE_FIELDS       in  data_retrieval.general_variables.general_variables_tuneable:
+                                specification whether the code works for one or multiple fields.
+
+    - FIELD_ID_NUMBER/FIELD_ID_NUMBERS
+                            in  data_retrieval.general_variables.general_variables_tuneable:
+                                specification of the field number(s).
+
+    - FIELD_CORNERS_PATH    in  data_retrieval.general_variables.general_variables_fixed:
+                                specification of file path that contains field corners.
+
+    - CAMPAIGNS_DICTIONARY  in  data_retrieval.general_variables.general_variables_fixed:
+                                names of days and orientations to retrieve desired flights from flight folders (same names as on ftp server).
+
+    - PC_FOLDER_PATH_FLIGHT_DICTIONARIES
+                            in  data_retrieval.general_variables.general_variables_fixed:
+                                specification of the destination folder to store the field dictionaries.
+
+    - BBT_INSTEAD_OF_LST    in  data_retrieval.general_variables.general_variables_fixed:
+                                if True: BBT field is generated, if False: LST field is generated
+
+
+4. fields -> training data models
+
+    EXPLANATION
+    Generate a TRD model and store:
+        + TRD & DTC model coefficients (and statistics)
+        + TRD & DTC figures (png + python)
+        + Script variables
+
+    CODE
+    * TRD generation
+        flow_structure_file_field_analysis:
+        >> generate_full_field_trd_simulation()
+
+    NOTES
+    * Load files
+    - FIELD                 in  variables:
+                                specification of the field name.
+
+    - FIELD_PATH            in  variables:
+                                specification of the file path associated to the specified field.
+
+    - DAYS_AND_PLANES       in  variables:
+                                names of days and orientations to retrieve desired flights from field to construct TRD model.
+
+    - META_FOLDER_PATH      in  variables:
+                                specification of the meta folder file path to retrieve the metadata for each flight for temporal corrections.
+
+
+    * Iteration parameters
+    - CONVERGENCE_CRITERION_LIMIT
+                            in  corrections.directional_corrections.dir_variables:
+                                specifies the criterion value for convergence (difference between two subsequent iterations).
+
+    - MAX_ITERATIONS        in  corrections.directional_corrections.dir_variables:
+                                specifies the maximum number of iterations before the convergence loop is stopped.
+
+
+    * Temporal correction
+    - TEMPORAL_CORRECTION_FROM_ALFALFA_GROUND_MEASUREMENTS
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                True or False.
+
+    - PATH_ALFALFA_GROUND_OBSERVATIONS
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                specifies the location of the excel file with ground observations of the alfalfa field.
+
+
+    - PRESET_REFERENCE_TEMPERATURE
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                specifies the reference temperature for the temporal correction. If False, another method to choose the reference temperature is used.
+
+    - REFERENCE_DAY         in  corrections.temporal_corrections.temp_corr_variables:
+                                specifies the day used for determining the reference temperature (max of DTC) for the temporal correction. If False, another method to choose the reference temperature is used.
+
+    - MAXIMUM_LIKELIHOOD_DTC
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                if True, maximum likelihood is used for optimization of DTC. Else, least squares is used.
+
+    - DTC_START_TIME_DECIMAL, DTC_STOP_TIME_DECIMAL
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                defines the start and stop time for dtc figure
+
+    - TIME_MAX_TEMP_GUESS, DTC_MIN_TEMP_GUESS, DTC_AMPLITUDE_GUESS, DAY_TIME_LENGTH_GUESS
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                defines the initial guesses for DTC parameters.
+
+    - TIME_MAX_TEMP_DEVIATION, DTC_MIN_TEMP_DEVIATION, DTC_AMPLITUDE_DEVIATION, DAY_TIME_LENGTH_DEVIATION
+                            in  corrections.temporal_corrections.temp_corr_variables:
+                                defines the boundaries for DTC parameters.
+
+
+    * Directional correction
+    - KERNELS               in  corrections.directional_corrections.dir_variables:
+                                list that species the kernels for TRD estimation
+
+    * Figures
+    - MAX_VIEW_ZENITH_ANGLE_FIGURE, SOLAR_AZIMUTH_ANGLE_FIGURE, SOLAR_ZENITH_ANGLE_FIGURE
+                            in  images.figure_variables:
+                                parameters that determine which TRD plot is shown.
+
+    - TRD_RELATIVE_TEMPERATURES
+                            in  images.figure_variables:
+                                if True, show relative temperatures (nadir = 0 K), else show absolute temperatures.
+
+    - MINIMUM_CBAR, MAXIMUM_CBAR
+                            in  images.figure_variables:
+                                minimum and maximum temperatures in TRD figure. If None, alternative determination of min and max.
+
+
+    * Save files
+    - FOLDER_FIELDS_PATH    in  variables:
+                                specifies the fields folders.
+
+    - MODELS_FOLDER         in  variables:
+                                specifies the general folder name for all models.
+
+
+5. training data models -> test data validation
+
+    EXPLANATION
+    Perform a directional correction on test data based on a TRD model generated from training data and store:
+        + TRD model coefficients (and statistics)
+        + polar plot and temperature plots (png + python)
+        + Script variables
+
+    CODE
+    * TRD model validation
+        flow_structure_file_test_data:
+        >> generate_and_save_validation()
+
+    NOTES
+    * Load files
+    - TRAINING_DATA_COEFFICIENTS_FILEPATH
+                            in  model_validation.training_and_test_variables:
+                                specifies the location of the training data coefficients.
+
+    - FIELD_OBSERVATIONS_PATH
+                            in  variables:
+                                specifies the location of the test data.
+
+    - TEST_DAY              in  model_validation.training_and_test_variables:
+                                specifies the day of the test data
+
+    - TEST_DAY_AND_PLANES   in  model_validation.training_and_test_variables:
+                                specifies the day and corresponding planes of the test data
+
+    - META_FOLDER_PATH      in  variables:
+                                specification of the meta folder file path to retrieve the metadata for each flight for temporal corrections.
+
+
+    * Temporal correction   ->  SEE 4. fields -> training data models
+
+
+    * Figures
+
+
+    * Save files
+    - KERNELS               in  corrections.directional_corrections.dir_variables:
+                                list that species the kernels for TRD estimation
+
+    - DAYS_AND_PLANES       in  variables:
+                                names of days and orientations to retrieve desired flights from field to construct TRD model.
+
+    - FOLDER_FIELDS_PATH    in  variables:
+                                specifies the fields folders.
+
+    - FIELD                 in  variables:
+                            specification of the field name.
+
+    - MODELS_FOLDER         in  variables:
+                            specifies the general folder name for all models.
+
+    - TRAINING_DATA_SETTINGS_FILEPATH
+                            in  model_validation.training_and_test_variables:
+                            specifies the location of the settings used in the TRD simulation from the training data.
+
+
+6. fields -> upscaled fields
+
+    EXPLANATION
+    Upscale a field to the desired resolution where the configuration of maximal amount of pixels is used. The following
+    files are stored:
+        + field dictionary for each plane
+        + image of original field with field shapes
+        + field shapes
+
+    CODE
+    * upscaled field generation
+        flow_structure_file_upscaling:
+        >> change_field_resolution()
+
+    * save upscaled field
+        flow_structure_file_upscaling:
+        >> save_upscaled_simulation()
+
+    NOTES
+    * Load files
+    - FIELD_CORNERS_PATH    in  variables:
+                                specification of file path that contains field corners.
+
+    - MULTIPLE_FIELDS       in  data_retrieval.general_variables.general_variables_tuneable:
+                                specification whether the code works for one or multiple fields.
+
+    - FIELD_ID_NUMBER/FIELD_ID_NUMBERS
+                            in  data_retrieval.general_variables.general_variables_tuneable:
+                                specification of the field number(s).
+
+    - FIELD_BBT_PATH
+                            in  variables:
+                                specifies the location of the field BBT data.
+
+    - DAYS_AND_PLANES       in  variables:
+                                names of days and orientations to retrieve desired flights from field for upscaling.
+
+
+    * Settings
+    - RESOLUTION            in  upscaling.variables_upscaling:
+                                specification of the desired spatial resolution for upscaling.
+
+
+    * Save files
+    - UPSCALING_FOLDER_PATH in  upscaling.variables_upscaling:
+                                spefication of upscaling folder path.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

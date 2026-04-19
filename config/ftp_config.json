@@ -1,0 +1,49 @@
+{ "ftp_hostname":   "commissioning.eopp.esa.int",
+  "ftp_username":   "SETYOURUSERNAME",
+  "ftp_password":   "SETYOURPASSWORD",
+  "ftp_encoding":   "utf-8",
+
+  "ftp_campaigns" : { "190721": [    "1907PPam",    "1907PPpm",    "1907orbitam",    "1907orbitpm",    "1907crossPPam",    "1907crossPPpm"],
+                      "220721": [    "2207crossPPam",    "2207PPam",    "2207orbitam",    "2207HP"  ],
+                      "240721": [    "2407PPam",    "2407crossPPam",    "2407orbitam",    "2407orbitpm"]
+  },
+
+  "ftp_folder_paths" :{ "1707PPam": "/LIAISE_2021/TASI/RadioSounding/20210717_Corn_HP/PP_am/",
+                        "1707crossPPam": "/LIAISE_2021/TASI/RadioSounding/20210717_Corn_HP/PP_cross_am/",
+                        "1707orbitam": "/LIAISE_2021/TASI/RadioSounding/20210717_Corn_HP/Orbit_am/",
+                        "1707HP": "/LIAISE_2021/TASI/RadioSounding/20210717_Corn_HP/HP/",
+
+                        "1907PPam": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/PP_am/",
+                        "1907PPpm": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/PP_pm/",
+                        "1907orbitam": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/Orbit_am/",
+                        "1907orbitpm": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/Orbit_pm/",
+                        "1907crossPPam": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/PP_cross_am/",
+                        "1907crossPPpm": "/LIAISE_2021/TASI/RadioSounding/20210719_AA/PP_cross_pm/",
+
+                        "2207crossPPam": "/LIAISE_2021/TASI/RadioSounding/20210722_AA_HP/PP_cross_am/",
+                        "2207PPam": "/LIAISE_2021/TASI/RadioSounding/20210722_AA_HP/PP_am/",
+                        "2207orbitam": "/LIAISE_2021/TASI/RadioSounding/20210722_AA_HP/Orbit_am/",
+                        "2207HP": "/LIAISE_2021/TASI/RadioSounding/20210722_AA_HP/HP/",
+
+                        "2407crossPPam": "/LIAISE_2021/TASI/RadioSounding/20210724_AA/PP_cross_am/",
+                        "2407PPam": "/LIAISE_2021/TASI/RadioSounding/20210724_AA/PP_am/",
+                        "2407orbitam": "/LIAISE_2021/TASI/RadioSounding/20210724_AA/Orbit_am/",
+                        "2407orbitpm": "/LIAISE_2021/TASI/RadioSounding/20210724_AA/Orbit_pm/"
+  },
+  "ftp_subfolder" : "BBT",
+  "ftp_desired_file": "BBT",
+  "ftp_band_name": "BBT",
+
+  "ftp_files_correction_factors": {"temperature": 1,
+                                           "vaa": 10,
+                                           "vza": 100},
+
+  "ftp_files_band_numbers": {"temperature": 0,
+                                     "vza": 0,
+                                     "vaa": 1},
+
+  "string_to_identify_and_remove_file_from_python_dir" : "TASI",
+
+  "ftp_vaa_offset" : 180
+
+}
